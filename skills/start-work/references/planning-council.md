@@ -3,8 +3,10 @@
 Read this module when [Planning](planning.md#select-planning-depth) selects a
 council. OpenAI owns the plan and final synthesis. Two fresh read-only challengers
 examine the plan against the user's goal and the relevant source material.
-Use [Model roles](models.md#council-model-preferences) for initial model choices
-and [Orchestration](orchestration.md) for dispatch and shared-resource limits.
+Complete [Council model selection](models.md#council-model-selection) before
+launch. The owner and both challengers must use three distinct models, including
+when all three are OpenAI models. Use [Orchestration](orchestration.md) for
+dispatch and shared-resource limits.
 
 ## Challenge the draft
 
@@ -44,10 +46,11 @@ user direction. Changes to the business outcome or authorization follow
 [Contract and permissions](contract.md#permissions).
 
 Use the outcomes defined in [Planning](planning.md#finish-planning). A council
-Ready to implement report requires completed assessments from both challengers,
-a reconciled plan, verified material assumptions, and no unresolved consequential
-objections or decisions. A required unavailable challenger or source produces
-Blocked. With an explicit reduced-reviewer or primary-task-only override, report
+Ready to implement report requires the selected distinct models, completed
+assessments from both challengers, a reconciled plan, verified material assumptions,
+and no unresolved consequential objections or decisions. A required unavailable
+challenger or source produces Blocked. With an explicit reduced-reviewer or
+primary-task-only override, report
 the requested coverage and keep full-council readiness Unassessed. The plan's
 single-owner readiness may still be assessed under [Planning](planning.md#finish-planning).
 
@@ -62,7 +65,8 @@ material objections and their disposition, unresolved decisions, acceptance
 criteria, expected verification, and the next authorized action. Link the
 canonical plan and detailed challenger records in the local handoff.
 
-Record the plan revision or content hash, each challenger's provider/model and
+Record the user-selected role assignments, the plan revision or content hash,
+the owner's and each challenger's provider/model and
 settings, inspected sources, actual probes, findings, and disposition. Tie the
 report to that plan revision. A material approach change invalidates the earlier
 readiness conclusion until the permitted re-challenge is complete.

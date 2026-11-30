@@ -7,7 +7,8 @@ owns agent launch and communication. Method integrations follow
 ## Launch
 
 Before selecting workers, read [Model roles](models.md) for the OpenAI primary,
-support tasks and council model preferences. Use the roles selected by
+support tasks and council model selection. Complete the user selection before
+launching council workers. Use the roles selected by
 [Planning council](planning-council.md), [Implementation](implementation.md), or
 [Review council](council.md). Batch useful support work into bounded tasks and
 delegate it when it saves work or adds evidence.

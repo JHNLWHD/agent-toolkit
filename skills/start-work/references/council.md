@@ -11,8 +11,11 @@ Unassessed. Apply full-council Ready only to the standard membership.
 
 ## Membership and independence
 
-Use three fresh read-only reviewers, one OpenAI seat and the GLM and DeepSeek
-seats from [Model roles](models.md#council-model-preferences).
+Use three fresh read-only reviewers. Complete
+[Council model selection](models.md#council-model-selection) before launch.
+Use a distinct user-selected model for each seat, including when all seats use
+OpenAI. Each reviewer model must also differ from the coordinator and implementer
+models.
 
 Keep the implementer and coordinator separate from all three reviewer seats.
 Confirm live models and settings and follow [Orchestration](orchestration.md) for dispatch, availability,
@@ -72,10 +75,10 @@ disagreement when reviewers make incompatible evidence-backed claims. Numeric
 scores alone establish neither a criterion assessment nor a factual objection.
 A remaining material objection prevents Ready. Apply one verdict to the final candidate.
 
-- **Ready** requires all three completed independent reviews, every applicable
-  required criterion marked Pass by every reviewer, required checks passing on
-  that candidate, and zero unresolved Critical, Major, or Moderate findings or
-  material disagreements.
+- **Ready** requires the selected distinct models, all three completed independent
+  reviews, every applicable required criterion marked Pass by every reviewer,
+  required checks passing on that candidate, and zero unresolved Critical, Major,
+  or Moderate findings or material disagreements.
 - **Changes required** applies when the assessment is complete and a confirmed
   defect or observed required-criterion failure needs correction.
 - **Blocked** applies whenever required evidence or assessment is missing,
@@ -130,7 +133,8 @@ Calculate counts from recorded criterion assessments. Identify unknown counts
 explicitly and report only totals that the records establish.
 
 Keep a local matrix with one row per criterion and one column per reviewer.
-Each cell records the assessment and evidence. Save each review separately with
+Each cell records the assessment and evidence. Record the user-selected role
+assignments. Save each review separately with
 provider, model, settings, candidate identity, scope, findings, actual checks,
 and disposition. Use the project's local handoff convention for these records.
 Record unavailable seats and scope overrides explicitly. The user report must

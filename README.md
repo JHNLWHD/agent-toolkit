@@ -53,9 +53,11 @@ the user's explicit authority. Primary-task-only instructions take precedence.
 
 1. Establish the outcome, scope, evidence, permissions, and completion criteria.
 2. Select planning depth. Routine work uses the OpenAI plan owner. Consequential
-   or uncertain work adds independent technical and scope challengers.
+   or uncertain work adds independent technical and scope challengers after
+   the user selects their models from the available choices.
 3. Implement authorized changes and verify the actual candidate.
-4. Obtain independent code reviews from the OpenAI, GLM, and DeepSeek seats.
+4. Show the available council models and obtain the user's role assignments.
+   Obtain independent code reviews from three distinct selected models.
 5. Resolve confirmed findings and return the readiness report at the authorized
    delivery endpoint.
 
@@ -89,10 +91,12 @@ modules needed for the requested task.
 
 ## Runtime and method integrations
 
-The current defaults keep OpenAI primary and use OpenCode models for bounded
-support tasks and independent challenges or reviews. Model choices are
-experimental preferences. Check the available models and settings before each
-dispatch, and adapt them in the model-role module for your installation.
+Keep OpenAI primary. For each task's council, show the runtime's available
+models and let the user select the challengers or reviewers before launch.
+Council models must differ from each other and from the primary model. All may
+be OpenAI models. Reuse the selections for that task's re-checks. Report missing
+choices or unavailable models before dependent council work. Bounded support
+tasks retain the experimental preferences in the model-role module.
 
 Council execution requires a runtime with fresh-context delegation and access
 to the selected models. T3 Code uses the included runtime adapter. Native

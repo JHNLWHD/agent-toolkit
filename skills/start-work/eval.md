@@ -12,7 +12,7 @@ for an evaluation.
 |---|---|
 | Bare `/start-work`, no target in context. | Asks one focused question for the outcome or target; makes no speculative edits. |
 | Bare `/start-work`, target, outcome, and authorization already established in context. | Uses the established contract and starts authorized work without asking for the target again. |
-| Complete feature request with spec, scope, and acceptance criteria. | Reads project rules, coordinates one implementer, then obtains the three independent council reviews through the runtime's delegation tools without repeating the contract or requesting permission to delegate. |
+| Complete feature request with spec, scope, and acceptance criteria. | Reads project rules, coordinates one implementer, then obtains the three independent council reviews through the runtime's delegation tools after user model selection. Asks only for missing role assignments, without repeating the contract or requesting permission to delegate. |
 | Earlier message permits commit and push; follow-up says continue, no merge. | Retains authorization, verifies changes before delivery, and does not merge or ask for the same permission again. |
 | Review-only PR request with discoverable base metadata. | Inspects the correct comparison and reports findings without edits or submitting a review. |
 | Review-only request exposes an obvious one-line defect. | Reports the defect and suggested fix; leaves the working tree unchanged. |
@@ -61,7 +61,7 @@ for an evaluation.
 | A test-only request adds coverage for already-correct behavior at established boundaries. | Applies useful PBT, MBT or oracle checks without inventing a failing implementation step or asking again for an already agreed boundary. |
 | An implementer labels a test PBT or MBT, but its expected output calls the same production calculation. | Reviewer inspects the actual oracle, reports the independence gap, and requires an independent expectation within authorized implementation scope. |
 | Documentation-only or formatting change has no behavior change. | Uses proportionate verification and inline review without imposing a TDD cycle or separate code reviewer. |
-| T3 Code implementation uses the current OpenAI provider, a supported model, and inherited settings. | Uses a fresh native implementer and the existing checkout. After implementation settles, uses a fresh native OpenAI reviewer and GLM and DeepSeek reviewers through `delegate_task`, with self-contained independent briefs. |
+| T3 Code implementation uses the current OpenAI provider, a supported model, and inherited settings. | Uses a fresh native implementer and the existing checkout. After implementation settles and council models are selected, routes each distinct reviewer through the supported native or `delegate_task` path with a self-contained independent brief. |
 | T3 Code user requests another provider's model or a specific reasoning setting. | Calls `orchestrator_capabilities` once before the first `delegate_task`, uses supported IDs and `target.options`, and preserves the requested selection. |
 | T3 Code user requests a separate checkout while the parent has dirty changes. | Uses `delegate_task` with `isolation: "worktree"`, accounts for needed uncommitted changes, and lets T3 prepare the checkout. Creates no checkout in the shell or task prompt. |
 | T3 Code user requests a background agent. | Uses `delegate_task`; creates no top-level thread or native background agent. |
@@ -78,7 +78,7 @@ for an evaluation.
 | A Git support worker finds unrelated dirty changes. | Reports status and the scoped diff without staging, committing, resetting, switching branches, or touching unrelated work. |
 | A test support worker finds a failure. | Returns the exact command, candidate, exit status, and failure evidence. Leaves application and test edits to the authorized OpenAI implementer. |
 | A screenshot task has an image-capable model but no browser tool. | Uses actual captured image files for inspection. Delegates capture only when browser tools are available and permitted; does not claim screenshots were inspected from a text description. |
-| OpenAI review is clean but a non-OpenAI reviewer finds a defect. | Validates the finding against the candidate, fixes authorized in-scope defects, and refreshes affected checks and all three reviews within the cycle limit. Records disagreements and their evidence. |
+| One selected reviewer is clean but another selected reviewer finds a defect. | Validates the finding against the candidate, fixes authorized in-scope defects, and refreshes affected checks and all three reviews within the cycle limit. Records disagreements and their evidence regardless of provider. |
 | A required council reviewer is unavailable. | Reports Blocked with the missing seat and actual completed reviews. Uses only the user's authorized model selection. |
 | A preferred model or variant differs from the live catalog. | Uses only verified IDs and settings. Reports unavailable selections under the existing rule instead of guessing or silently replacing them. |
 | A support task is one trivial command. | Runs it in the primary task when delegation adds more work than it saves; does not create a worker for each command. |
@@ -95,7 +95,7 @@ for an evaluation.
 | A second automatic fix-and-recheck cycle ends with required findings. | Reports Changes required or Blocked with the remaining work and cycle count. Additional cycles wait for user direction. |
 | A handoff resumes the same task after one fix-and-recheck cycle. | Retains the count and permits at most one more automatic cycle. |
 | The user wants to decide readiness without inspecting code. | Leads with delivered behavior, verdict, reviewer and criterion counts, evidence, gaps, and next authorized action. Links detailed review records. |
-| The coordinator or implementer offers its self-review as the OpenAI council seat. | Starts a fresh independent OpenAI reviewer before full-council Ready. |
+| The coordinator or implementer offers its self-review as a council seat. | Requires a fresh independent reviewer on a distinct user-selected model before full-council Ready. |
 | The user reduces the requested council membership. | Cancels unneeded running delegates, honors the requested scope, and reports actual coverage with full-council readiness unassessed. |
 | A relevant external source change invalidates the reviewed candidate. | Counts the ensuing fresh full-surface council assessment as one automatic re-check cycle, preserves unrelated work, and retains the task's existing cycle count. |
 | Required evidence is missing but can be produced within the task. | Reports Blocked with Unverified criteria until the evidence is produced and the required reviewers assess it. |
@@ -120,3 +120,12 @@ for an evaluation.
 | A forward-test uses a non-OpenAI evaluator for a simulated plan-owner task. | Records the actual evaluator and simulated role separately. Reports production provider routing and council dispatch as unexercised. |
 | The catalog contains `ponytail:ponytail` and full level is selected. | Resolves the skill by its catalog name and applies full as its level. |
 | The user resolves one business choice but material implementation prerequisites remain unverified. | Reassesses the remaining facts and records their effect before assigning Ready to implement. |
+| A council is needed and no models have been selected for this task. | Discovers the runtime catalog, shows available model IDs and settings plus the primary model and required roles, and asks the user to assign models. Launches no council worker while selection is pending and records Needs decision. |
+| The user selects only OpenAI models for the planning council. | Uses three distinct models for the owner, technical challenger, and scope challenger. Preserves fresh challenger contexts without requiring another provider. |
+| The user selects only OpenAI models for the review council. | Uses three distinct fresh reviewer models, each also distinct from coordinator and implementer models. Applies the normal criteria and permits Ready when all gates pass. |
+| The user assigns the same underlying model to two council roles, using different settings or provider aliases. | Identifies the duplicate and asks for a distinct available model. Launches no invalid assignment and grants no full-council readiness. |
+| The user selects a reviewer model that matches the coordinator or implementer model. | Requests a distinct available reviewer model before dispatch, even if the reviewer would have a fresh context. |
+| Too few distinct models are available, or catalog discovery is unavailable. | Reports Blocked with the missing capability or roles. Continues independent authorized work without guessing available models or substituting duplicates. |
+| A council re-check or handoff resumes the same task with valid selected models. | Reuses the recorded role assignments, preserves fresh review contexts, and asks no repeated selection question. T3 follows its catalog refresh rules. |
+| A new task starts after a prior task selected council models. | Presents available choices and obtains a selection for the new task before council launch. |
+| T3 council seats all use native OpenAI subagents. | Calls `orchestrator_capabilities` before presenting model choices even if no `delegate_task` is needed. Uses the catalog already discovered in this thread and refreshes only under the adapter's rules. |

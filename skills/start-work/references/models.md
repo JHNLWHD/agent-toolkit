@@ -39,18 +39,44 @@ Any Git writes require explicit authorization for the action and its delegation.
 Test runners execute checks; OpenAI owns changes to test design and application
 code. Keep shared file and test-resource ownership with the coordinator.
 
-## Council model preferences
+## Council model selection
 
-| Role | Initial model preference | Settings |
-| --- | --- | --- |
-| OpenAI plan owner | The user's selected OpenAI model | Inherit the parent |
-| Fresh OpenAI code reviewer | The user's selected OpenAI model | Inherit the parent |
-| Technical planning challenger or GLM code-review seat | `opencode/glm-5.3-flash-free` | OpenCode variant `high` |
-| Scope planning challenger or DeepSeek code-review seat | `opencode/deepseek-v4.1-flash-free` | OpenCode variant `high` |
+The user selects the council models for each task from the runtime's available
+models. Before council dispatch:
+
+1. Discover available model IDs, providers, and supported settings through
+   [Orchestration](orchestration.md) and the matching runtime adapter. Follow
+   its discovery refresh rules. If discovery is unavailable, report the gap
+   and stop council dispatch; a saved preference is not an available-model list.
+2. Show the available choices, the current primary model, and the required roles
+   below. Ask the user to assign one model to each unassigned role. A suggested
+   assignment needs the user's selection before launch.
+3. Check that the selected models are available and distinct. Resolve duplicate
+   or ambiguous choices with the user before launch. Record the selected model
+   IDs and settings in the council brief and local handoff.
+
+| Role | Selection rule |
+| --- | --- |
+| OpenAI plan owner and coordinator | Preserve the user's current primary model. |
+| Technical planning challenger | User-selected model distinct from the plan owner and scope challenger. |
+| Scope planning challenger | User-selected model distinct from the plan owner and technical challenger. |
+| Code reviewers 1, 2, and 3 | Three user-selected models distinct from each other and from the coordinator and implementer models. |
+
+All council models may be OpenAI models. Use distinct underlying models with
+verified model IDs. Different agents, providers, aliases for the same model, or
+reasoning settings alone do not create model diversity. Keep fresh reviewers
+and challengers even when all selected models use the same provider.
+
+Reuse the user's role assignments for the same task, including re-checks and
+handoffs. Ask only for missing assignments or a replacement the user must
+choose. A new task requires its own selection. If too few distinct models are
+available, report Blocked with the missing roles. Keep pending choices as Needs
+decision and stop dependent council work. Continue independent authorized work.
+Never silently substitute a model or fill multiple roles with the same model.
 
 The [Planning council](planning-council.md) and [Review council](council.md) own
-their membership, independence, readiness, and reports. Keep model preferences
-in this file when adapting the package for another installation.
+their membership, independence, readiness, and reports. Explicit primary-task-only
+or reduced-reviewer instructions retain their scoped reporting rules.
 
 ## Evaluate the experiment
 
