@@ -1,9 +1,9 @@
 # Implementation
 
-Use this module for authorized code changes after [Planning](planning.md).
+Use this module for authorized execution edits or rebases after [Planning](planning.md).
 The selected implementer owns execution; the orchestrator retains technical
-sign-off. Read [Orchestration](orchestration.md) before launching workers.
-Explicit primary-task-only requests use inline execution.
+sign-off. Apply [Required implementer dispatch](orchestration.md#required-implementer-dispatch)
+before execution. An assigned implementer performs its own work under that rule.
 For ticket work, also read [Ticket records](tickets.md).
 
 ## Implement and verify
@@ -23,8 +23,11 @@ For ticket work, also read [Ticket records](tickets.md).
    supported CLI commands before proposing changes to that tool's source.
    Before reusing a running service,
    verify its checkout and environment. Reuse it when suitable.
-3. Give the implementer the agreed behavior, test boundaries, file ownership,
-   project checks, and permission limits. Route features and behavior-changing
+3. The main chat launches the selected implementer with the agreed behavior,
+   test boundaries, file ownership, project checks, and permission limits before
+   execution, and records the actual launch evidence under the dispatch rule.
+   Assigned implementers execute their brief themselves.
+   Route features and behavior-changing
    fixes to `mattpocock-skills:tdd`; keep mechanical edits proportionate. Resolve
    material unanswered choices before dependent work. Matt's skill owns the
    implementation method; do not reproduce it here.

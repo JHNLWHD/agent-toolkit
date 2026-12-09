@@ -8,7 +8,9 @@ suite alone does not establish that the requested behavior is correct.
 
 Use proportionate inline review for isolated low-impact changes with clear
 requirements and sufficient checks, including copy, formatting, and mechanical
-edits. Record the reason and actual coverage. Use one fresh independent reviewer
+edits. Record the reason and actual coverage. Inline review does not change
+[implementation routing](orchestration.md#required-implementer-dispatch).
+Use one fresh independent reviewer
 for consequential changes or material uncertainty, including:
 
 - Authorization, sensitive data, server writes, or external side effects.
@@ -84,8 +86,9 @@ requested council. It does not claim formal approval, deployment, or acceptance.
 
 ## Fix and re-check
 
-For authorized implementation, validate and fix in-scope defects, add meaningful
-regressions, and run affected checks. Standalone review ends with findings.
+For authorized implementation, validate in-scope defects and use
+[implementer dispatch](orchestration.md#required-implementer-dispatch) for fixes
+and meaningful regressions. Run affected checks. Standalone review ends with findings.
 
 A changed candidate invalidates clearance of its affected behavior. Pin the
 new surface. For a narrow fix, obtain a fresh assessment of the fix, affected

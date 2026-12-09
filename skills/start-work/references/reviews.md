@@ -35,8 +35,9 @@ these local execution rules. Supply requirements and raw evidence without the
 coordinator's or implementer's proposed verdict or earlier review conclusions.
 Keep the full review log local and include a concise result in the handoff.
 
-Validate findings against the candidate. Fix confirmed in-scope defects when
-implementation is authorized, add meaningful regression coverage, rerun affected
+Validate findings against the candidate. When implementation is authorized, use
+[implementer dispatch](orchestration.md#required-implementer-dispatch) to fix
+confirmed in-scope defects and add meaningful regression coverage. Rerun affected
 checks, then follow the review policy's recheck rule over the affected surface
 or full candidate as required. Record the evidence for a rejected finding.
 Apply the review policy's stopping rules and report the actual verdict and

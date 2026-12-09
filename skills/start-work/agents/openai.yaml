@@ -1,4 +1,4 @@
 interface:
   display_name: "Start Work"
   short_description: "Orchestrate work with configurable roles and review"
-  default_prompt: "Use $start-work to resolve role assignments, implement scoped work, verify independent expectations, and report readiness at the authorized endpoint."
+  default_prompt: "Use $start-work to resolve role assignments, launch the selected implementer for authorized execution, verify independent expectations, and report readiness at the authorized endpoint."

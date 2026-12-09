@@ -6,8 +6,9 @@ description: Orchestrate scoped engineering work with configurable model roles, 
 # Start Work
 
 The main chat owns the contract, technical sign-off, evidence, and delivery
-boundary. Delegate substantial execution through the current runtime using
-saved role assignments. Any supported provider can implement or review. User
+boundary. Launch the selected implementer before execution under the
+[dispatch rule](references/orchestration.md#required-implementer-dispatch).
+Any supported provider can implement or review. User
 instructions and explicit primary-task-only limits take precedence.
 
 ## Workflow
@@ -20,10 +21,11 @@ instructions and explicit primary-task-only limits take precedence.
    [Planning](references/planning.md). It selects single-owner planning or the
    risk-based independent challenge. A planning-only request ends with the plan
    and its readiness report. For standalone code review, continue at step 4.
-3. For authorized code changes, read [Implementation](references/implementation.md).
-   Read [Orchestration](references/orchestration.md) before launching workers.
-   Use the existing checkout and preserve unrelated changes. Documentation-only
-   and formatting-only changes use proportionate inline work.
+3. For authorized execution edits or rebases, read
+   [Implementation](references/implementation.md) and
+   [Orchestration](references/orchestration.md) before execution.
+   Use the existing checkout and preserve unrelated changes. Apply the dispatch
+   rule even to small fixes and behavioral workflow instructions.
 4. For code implementation or standalone code/PR review, read
    [Local review rules](references/reviews.md) and select the applicable
    [Review policy](references/council.md). Focus deterministic checks on independent

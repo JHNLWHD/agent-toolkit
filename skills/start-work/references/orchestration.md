@@ -21,6 +21,31 @@ When running in T3 Code, read the [T3 runtime adapter](runtimes/t3.md) before
 selecting or launching workers. Other runtimes use their supported delegation
 tools and capability discovery.
 
+## Required implementer dispatch
+
+Before the first execution edit, the main chat must invoke the runtime's launch
+tool for the selected implementer. Execution includes code, tests, runtime
+configuration, and behavioral workflow instructions, including small fixes and
+review remediation. Route authorized rebases and conflict resolution through
+the selected implementer before running them. Keep tightly coupled work with
+one implementer, regardless of size.
+
+Record the actual launch tool and returned worker/task ID with the evidence.
+A role assignment, planned dispatch, or written brief is not a launch. If the
+required tool or selected route is unavailable, complete permitted preparation
+and report the blocker. Preserve the selection; do not execute the work inline.
+
+The main chat may inspect sources, run checks, write plans and evidence, validate
+results, and perform authorized delivery actions. It may edit inline only for
+literal nonbehavioral copy, whitespace, or metadata, or when the user explicitly
+requires primary-task-only execution. File type alone does not establish this
+exception: workflow and permission instructions can change agent behavior.
+Inline review is an assessment choice and grants no exception for execution edits.
+
+This launch rule applies to the main chat. An assigned implementer executes its
+own brief and returns the diff and checks; it does not launch another implementer
+to fulfill the same assignment. It reports blockers to the orchestrator.
+
 ## Worker boundaries
 
 Workers report to this orchestrator and perform their own work. One implementer,
@@ -29,10 +54,9 @@ this workflow. Additional implementation workers and parallel editing require
 user authorization. Keep a coherent change with one implementer rather than
 splitting tightly dependent edits into a relay of agents.
 
-If a selected required delegated role is unavailable, complete permitted
-preparation and report the missing capability. Preserve the selected route;
-do not silently take over its work. Proportionate inline work or an explicit
-primary-task-only request uses the main chat, with actual review coverage stated.
+If any selected required worker is unavailable, complete permitted preparation
+and report the missing capability. Preserve the selected route and actual review
+coverage. Execution follows the dispatch rule above.
 
 ## Brief
 
@@ -70,9 +94,9 @@ evidence when relevant. Reproduce material findings or inspect the supporting
 path before accepting or rejecting them. Never equate tests with exhaustive
 coverage, formal approval, deployment, or acceptance.
 
-For code work, fix small confirmed in-scope findings in the primary task when
-efficient. For larger fixes, launch a fresh selected implementer with the
-confirmed findings and current candidate. Verify affected checks, then follow
+For authorized in-scope findings, launch a fresh selected implementer under the
+[dispatch rule](#required-implementer-dispatch), with the confirmed findings and
+current candidate. Verify affected checks, then follow
 the [recheck policy](council.md#fix-and-re-check).
 Follow the selected runtime's rules for fresh reviewer tasks.
 Keep the prior reports in the local handoff. Report out-of-scope findings and

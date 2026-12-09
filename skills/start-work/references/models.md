@@ -1,10 +1,10 @@
 # Model roles
 
 The current main chat is the **orchestrator**. It owns scope, acceptance criteria,
-technical decisions, inspection of critical paths, and final sign-off. Delegate
-substantial execution to the selected implementer; keep small, tightly coupled
-work inline when dispatch adds more work than it saves. The selected provider
-does not change these responsibilities.
+technical decisions, inspection of critical paths, and final sign-off. Follow
+[Required implementer dispatch](orchestration.md#required-implementer-dispatch)
+for execution, including small fixes. Keep tightly coupled work with one
+implementer. The selected provider does not change these responsibilities.
 
 ## Saved role assignments
 
