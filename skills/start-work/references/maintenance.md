@@ -5,6 +5,11 @@ tasks to reference modules. Each module owns its named phase or policy and
 reaches shared rules through relative links. Keep the skill's directory layout
 when copying it into a personal skills repo or installing it elsewhere.
 
+The repository also packages this directory as the `agent-toolkit` plugin.
+Keep one copy of the skill files. Plugin manifests and marketplace catalogs
+live at the repository root; standalone skill installation still copies only
+the complete `start-work/` directory. Plugin version is owned by its manifest.
+
 ## Method integrations
 
 Resolve `mattpocock-skills:tdd`, `mattpocock-skills:code-review`, and
@@ -28,6 +33,15 @@ Run the installed skill-creator validator when available and the affected
 Copy the skill folder to a temporary location and verify those links again.
 Inspect for absolute installation paths, credentials, private project content,
 and generated handoff or evaluation artifacts. Distribute only owned skill files.
+
+For plugin packaging, validate both JSON manifests with the target client's
+validator. Verify the marketplace source resolves to the plugin root, its name
+matches the plugin manifest, and each declared skill path resolves within that
+root. Check actual client discovery and the packaged skill bytes when available.
+Repeat after copying the distributable files to a temporary location. Record
+client versions and distinguish discovery/validation from installation,
+activation, and a live model run. No plugin test grants authority to change a
+personal installation or publish the package.
 
 For a forward-test, record the evaluator's actual provider/model separately
 from simulated scenario roles. An evaluator may exercise planning decisions
