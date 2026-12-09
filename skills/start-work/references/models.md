@@ -1,86 +1,101 @@
 # Model roles
 
-Keep OpenAI as the primary model for coordination, planning, architecture,
-implementation, test design, defect fixes, and final decisions. Preserve the
-user's selected OpenAI model. Support delegation supplements that work.
-Explicit model choices override these preferences. A primary-task-only request
-controls delegation and preserves the selected provider/model. Record actual
-model identity for every role. Report a mismatch with a required model before
-dependent work and follow the runtime's availability rules.
+The current main chat is the **orchestrator**. It owns scope, acceptance criteria,
+technical decisions, inspection of critical paths, and final sign-off. Delegate
+substantial execution to the selected implementer; keep small, tightly coupled
+work inline when dispatch adds more work than it saves. The selected provider
+does not change these responsibilities.
 
-## Support tasks
+## Saved role assignments
 
-Use non-OpenAI models through OpenCode for bounded work with clear inputs and
-observable results. Batch related operations into a useful task. A trivial
-command can stay with the primary model when dispatch adds more work than it saves.
+Before assigning workers, read the existing role files in this order. No file is
+required, and reading settings grants no authority to create or change them.
 
-These are initial experiment choices to evaluate on scoped tasks.
+1. Global defaults: `$XDG_CONFIG_HOME/agent-toolkit/roles.yaml`, or
+   `~/.config/agent-toolkit/roles.yaml` when `XDG_CONFIG_HOME` is unset or empty.
+2. Project overrides: `.agent-toolkit.yaml` at the target repository root.
+3. Explicit role assignments in the current task and its follow-ups.
 
-| Task | Preferred candidate | Required result and boundary |
-| --- | --- | --- |
-| Git inspection | `opencode/glm-5.3-flash-free`, `low` | Branch/base, status, scoped diff, and conflicts. Read-only. |
-| Shell operations | `opencode/glm-5.3-flash-free`, `high` | Bounded commands, exit status, output, and resulting local state. Follow existing project and action permissions. |
-| Test execution | `opencode/deepseek-v4.1-flash-free`, `high` | Run the agreed checks on the pinned candidate. Return exact commands, results, failure evidence, and resource conflicts. |
-| Screenshot inspection | `opencode/nemotron-3.5-super-vl-free`, `medium` | Inspect actual images at named viewports/states. Report visible defects with image paths and locations. |
+Higher entries in this list are overridden by later entries for the same role.
+Other applicable instructions and permission limits still apply. For work across
+repositories, resolve project settings separately for each repository. Record
+which source supplied each effective role. Reuse assignments on resumption;
+re-read a file if it changes and apply later user instructions before dispatch.
 
-Confirm each model and setting against the live catalog before dispatch.
-Discovery, setting names, and unavailable-model handling follow
-[Orchestration](orchestration.md) and the matching runtime adapter.
-Report unavailable required workers under those rules.
+These files are data read by the agent. They are not an executable launcher,
+shell script, credential store, or authorization policy. Use this format:
 
-For screenshot work, verify image input and access to the actual screenshot.
-Verify browser or capture tools separately if capture is delegated. The browser
-operator may capture images for another model to inspect. A model's vision
-support alone does not establish browser access. Follow the runtime's browser rules.
+```yaml
+roles:
+  implementer:
+    provider: inherit
+    model: inherit
+    options: {}
+  reviewer:
+    provider: inherit
+    model: inherit
+    options: {}
+  support:
+    provider: inherit
+    model: inherit
+    options: {}
+```
 
-Worker briefs permit only the actions needed for the task. Git inspection leaves
-the index, checkout, refs, and remote unchanged, including no staging or stashing.
-Any Git writes require explicit authorization for the action and its delegation.
-Test runners execute checks; OpenAI owns changes to test design and application
-code. Keep shared file and test-resource ownership with the coordinator.
+Each provided role replaces the complete lower-priority assignment, including
+its options. Require both `provider` and `model`; `options` is an optional map
+and defaults to empty. Reject unknown roles or fields, duplicate YAML keys,
+non-mapping values, and incomplete assignments before dependent dispatch. Report
+the file and affected role; do not repair it or silently use a lower-priority
+assignment. An invalid file prevents dependent worker selection until resolved.
 
-## Council model selection
+`inherit` means the current orchestrator's provider or model, never a previous
+task's selection. Both omitted roles and the example above use the current
+provider/model with inherited runtime settings. Inheritance of the model is
+valid only on the current provider. An explicit different provider requires an
+explicit model. An explicit model with `provider: inherit` uses the current
+provider. Empty options preserve runtime defaults; supplied options override
+those defaults only through the runtime's supported mechanism.
 
-The user selects the council models for each task from the runtime's available
-models. Before council dispatch:
+To select Claude, OpenAI, OpenCode, or a mix, replace the relevant role's provider
+and model with IDs supported by the current runtime. Labels in conversation are
+preferences until resolved to supported IDs. A saved assignment does not prove
+availability. Resolve availability and settings through
+[Orchestration](orchestration.md) and its runtime adapter before launch. Report
+unavailable selections and continue independent work; preserve the selection
+until the user changes it. A project assignment cannot switch the model already
+running the main chat or grant tools, subscriptions, or cross-provider access.
 
-1. Discover available model IDs, providers, and supported settings through
-   [Orchestration](orchestration.md) and the matching runtime adapter. Follow
-   its discovery refresh rules. If discovery is unavailable, report the gap
-   and stop council dispatch; a saved preference is not an available-model list.
-2. Show the available choices, the current primary model, and the required roles
-   below. Ask the user to assign one model to each unassigned role. A suggested
-   assignment needs the user's selection before launch.
-3. Check that the selected models are available and distinct. Resolve duplicate
-   or ambiguous choices with the user before launch. Record the selected model
-   IDs and settings in the council brief and local handoff.
+## Role boundaries
 
-| Role | Selection rule |
+| Role | Responsibility |
 | --- | --- |
-| OpenAI plan owner and coordinator | Preserve the user's current primary model. |
-| Technical planning challenger | User-selected model distinct from the plan owner and scope challenger. |
-| Scope planning challenger | User-selected model distinct from the plan owner and technical challenger. |
-| Code reviewers 1, 2, and 3 | Three user-selected models distinct from each other and from the coordinator and implementer models. |
+| Orchestrator | Define the smallest scope and independent expected results; inspect critical code and evidence; decide readiness. Uses the main chat. |
+| Implementer | Trace callers, implement the agreed behavior, add focused tests, and return the actual diff and verification. |
+| Reviewer | Assess the pinned candidate against requirements and standards in a fresh context. Read-only except for the assigned local report. |
+| Support | Perform bounded research, test execution, source comparison, or image inspection when useful. Return observable evidence. |
 
-All council models may be OpenAI models. Use distinct underlying models with
-verified model IDs. Different agents, providers, aliases for the same model, or
-reasoning settings alone do not create model diversity. Keep fresh reviewers
-and challengers even when all selected models use the same provider.
+An implementer may use any configured provider. Escalate a difficult problem to
+the orchestrator for technical investigation or a revised approach instead of
+repeatedly delegating the same failing brief. Test execution workers return
+failures; changing tests or application code needs an authorized implementer.
+Git inspection workers remain read-only unless a specific write is authorized.
+Image inspection requires actual images and image input; capture also requires
+the runtime's browser or device tools.
 
-Reuse the user's role assignments for the same task, including re-checks and
-handoffs. Ask only for missing assignments or a replacement the user must
-choose. A new task requires its own selection. If too few distinct models are
-available, report Blocked with the missing roles. Keep pending choices as Needs
-decision and stop dependent council work. Continue independent authorized work.
-Never silently substitute a model or fill multiple roles with the same model.
+## Independent review assignments
 
-The [Planning council](planning-council.md) and [Review council](council.md) own
-their membership, independence, readiness, and reports. Explicit primary-task-only
-or reduced-reviewer instructions retain their scoped reporting rules.
+Use the saved `reviewer` assignment for consequential work under
+[Review policy](council.md). A fresh reviewer may use the same provider and model
+as the implementer. Fresh context and an independent assessment are required;
+provider diversity is optional and does not itself establish independence.
 
-## Evaluate the experiment
+For an explicit council, agree its size and any extra role assignments from
+available routes, asking only for missing choices. Reuse existing valid choices.
+Use separate fresh reviewers, and record the actual provider/model/options for
+each. Keep unsupported choices pending without silent substitution. A new task
+uses the saved defaults and its own overrides; it does not require a new model
+selection ceremony.
 
-Record the actual provider/model/variant, task, candidate, useful results,
-verification, elapsed time or usage when available, and required rework. Judge
-support models by observed results. Change role preferences only from that
-evidence or user direction; keep the OpenAI primary and permissions intact.
+Record useful findings, rejected or duplicate findings, verification, rework,
+and actual usage or duration when available. Evaluate provider choices from
+observed results; do not infer quality or cost savings from model names.

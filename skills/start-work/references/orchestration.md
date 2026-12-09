@@ -6,12 +6,12 @@ owns agent launch and communication. Method integrations follow
 
 ## Launch
 
-Before selecting workers, read [Model roles](models.md) for the OpenAI primary,
-support tasks and council model selection. Complete the user selection before
-launching council workers. Use the roles selected by
-[Planning council](planning-council.md), [Implementation](implementation.md), or
-[Review council](council.md). Batch useful support work into bounded tasks and
-delegate it when it saves work or adds evidence.
+Before selecting workers, resolve [Model roles](models.md), including saved
+assignments and task overrides. Verify the selected route before launch. Use
+the review depth selected by [Planning challenge](planning-council.md),
+[Implementation](implementation.md), or [Review policy](council.md).
+Batch useful support work into bounded tasks and delegate it when it saves work
+or adds evidence.
 Use the existing checkout. Create or switch worktrees only when the user
 requests them. Keep worker IDs and candidate identity with the evidence.
 For Codex native children, use `spawn_agent` with `fork_turns: "none"` and wait
@@ -23,15 +23,16 @@ tools and capability discovery.
 
 ## Worker boundaries
 
-Workers report to this coordinator and perform their own work. The selected
-planning council, code-review council, and scoped support workers are part of
-this workflow. Additional implementation workers, committees beyond these
-councils, and parallel editing require user authorization.
+Workers report to this orchestrator and perform their own work. One implementer,
+the selected independent challenge/review, and useful bounded support are part of
+this workflow. Additional implementation workers and parallel editing require
+user authorization. Keep a coherent change with one implementer rather than
+splitting tightly dependent edits into a relay of agents.
 
-If no delegated execution is available, complete permitted preparation and report
-the missing capability. Do not silently take over implementation. Explicit
-primary-task-only requests instead use inline implementation and review, with
-the lack of independent review reported.
+If a selected required delegated role is unavailable, complete permitted
+preparation and report the missing capability. Preserve the selected route;
+do not silently take over its work. Proportionate inline work or an explicit
+primary-task-only request uses the main chat, with actual review coverage stated.
 
 ## Brief
 
@@ -50,7 +51,7 @@ and deployment authority. Internal worker messages are part of coordination;
 this grants no permission to contact people or publish to external services.
 Keep delivery actions with the coordinator unless their delegation is explicit.
 
-Use the selected council's brief and evidence rules for challengers or reviewers.
+Use the selected review policy's brief and evidence rules for challengers or reviewers.
 Each worker must examine its required sources and verification boundaries.
 
 ## Shared resources
@@ -69,11 +70,12 @@ evidence when relevant. Reproduce material findings or inspect the supporting
 path before accepting or rejecting them. Never equate tests with exhaustive
 coverage, formal approval, deployment, or acceptance.
 
-For code work, fix small confirmed in-scope findings in the primary task. For larger fixes,
-launch a fresh implementer with the confirmed findings and current candidate.
-Verify affected checks, then follow the council's re-check and cycle rules.
+For code work, fix small confirmed in-scope findings in the primary task when
+efficient. For larger fixes, launch a fresh selected implementer with the
+confirmed findings and current candidate. Verify affected checks, then follow
+the [recheck policy](council.md#fix-and-re-check).
 Follow the selected runtime's rules for fresh reviewer tasks.
 Keep the prior reports in the local handoff. Report out-of-scope findings and
 retain the authorized fix boundary.
 
-Use the [council report](council.md#report) for implementation and code review.
+Use the [review report](council.md#report) for implementation and code review.

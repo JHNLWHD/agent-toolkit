@@ -14,17 +14,20 @@ reporting rule while identifying each finding's axis.
 
 ## Code review
 
-Follow [Review council](council.md) for membership, readiness criteria, verdicts,
+Follow [Review policy](council.md) for review depth, readiness criteria, verdicts,
 fix cycles, and reporting in implementation and standalone review. For
 implementation, review after required checks and before completion or PR delivery.
-Each reviewer applies both of Matt's axes itself. Publishing
+Each selected reviewer applies both of Matt's axes itself. Publishing
 comments, requesting hosted review, and submitting approval remain separately
-authorized actions. Documentation-only work needs proportionate inline review.
+authorized actions. Low-impact documentation work needs proportionate inline
+review; consequential workflow or permission guidance follows the risk policy.
 
-Select the complete candidate surface below. A single-commit comparison is
+For initial review, select the complete candidate surface. A single-commit comparison is
 sufficient only when that commit is the whole requested surface. In a mixed
 checkout, give the reviewer a verified task-only candidate or explicit scope
 manifest; preserve unrelated changes and identify dependencies on them.
+Rechecks pin the final candidate and use the review policy's affected-surface
+or full-review scope, including relevant callers and named counterexamples.
 
 Give the reviewer Matt's review skill, the spec, standards, pinned comparison,
 relevant untracked paths, and permission limits. Apply its review criteria within
@@ -34,14 +37,16 @@ Keep the full review log local and include a concise result in the handoff.
 
 Validate findings against the candidate. Fix confirmed in-scope defects when
 implementation is authorized, add meaningful regression coverage, rerun affected
-checks, then follow the council's re-check rule over the full final surface.
-Record the evidence for a rejected finding. Apply the council's stopping rules
-and report the actual verdict and remaining work.
+checks, then follow the review policy's recheck rule over the affected surface
+or full candidate as required. Record the evidence for a rejected finding.
+Apply the review policy's stopping rules and report the actual verdict and
+remaining work.
 
 Review evidence records the base/head or WIP manifest, reviewer, findings and
 disposition, and checks actually run. A changed candidate invalidates prior
-clearance. A delegated review is distinct from self-review, hosted Codex review,
-and formal GitHub approval. Publish the report only when authorized, then read
+clearance of affected behavior under the recheck policy. A delegated review is
+distinct from self-review, hosted Codex review, and formal GitHub approval.
+Publish the report only when authorized, then read
 back the saved report and verify that it names the reviewed head.
 
 ## Implicit state machines

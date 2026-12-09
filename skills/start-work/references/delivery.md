@@ -12,7 +12,7 @@ external action. Apply [Contract and permissions](contract.md#permissions).
 
 ## Report the observed state
 
-For code work, lead with the [council report](council.md#report), then the actual
+For code work, lead with the [review report](council.md#report), then the actual
 delivery state and evidence for that action. For other work, report the requested
 outcome, verification, remaining risks, and relevant branch or PR state. Follow
 the project's local handoff convention.

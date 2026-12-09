@@ -1,65 +1,58 @@
-# Review council
+# Review policy
 
-Use this council for code implementation and standalone code or PR reviews.
-The coordinator owns code inspection and gives the user a readiness report for
-assessing delivered behavior and remaining decisions. Documentation-only and
-formatting-only work uses proportionate inline review unless council review is
-requested. Explicit primary-task-only or reduced-reviewer instructions take
-precedence. When the requested override review finishes, label it Scoped review
-complete, list findings and actual coverage, and mark full-council readiness
-Unassessed. Apply full-council Ready only to the standard membership.
+The orchestrator owns technical sign-off. Inspect the actual diff, critical
+callers, independent test expectations, and results. A worker summary or a green
+suite alone does not establish that the requested behavior is correct.
 
-## Membership and independence
+## Select review depth
 
-Use three fresh read-only reviewers. Complete
-[Council model selection](models.md#council-model-selection) before launch.
-Use a distinct user-selected model for each seat, including when all seats use
-OpenAI. Each reviewer model must also differ from the coordinator and implementer
-models.
+Use proportionate inline review for isolated low-impact changes with clear
+requirements and sufficient checks, including copy, formatting, and mechanical
+edits. Record the reason and actual coverage. Use one fresh independent reviewer
+for consequential changes or material uncertainty, including:
 
-Keep the implementer and coordinator separate from all three reviewer seats.
-Confirm live models and settings and follow [Orchestration](orchestration.md) for dispatch, availability,
-concurrency limits, callbacks, and cancellation. Let implementation settle before
-review. Reviewers may run concurrently within available capacity, with shared
-test resources serialized. Each reviewer performs its own work.
+- Authorization, sensitive data, server writes, or external side effects.
+- Concurrency, lifecycle transitions, migrations, imports, or recovery.
+- Public civic facts, shared navigation, accessibility, or cross-cutting UI.
+- Release/deployment automation or a consequential release candidate.
 
-Give every reviewer the same pinned full candidate, requirements, standards,
-acceptance criteria, applicability decisions, and raw evidence. Use
-[Local review rules](reviews.md) for the independent brief and review method.
-Each reviewer applies both Standards and Spec and inspects every applicable
-criterion below before reading other reviewers' reports. Preserve each original
-report before reconciling findings.
+Use additional reviewers for a specific uncovered risk, an unresolved factual
+disagreement, or an explicit user request. State the added purpose before
+dispatch. An explicit council uses the agreed membership; it is not the default
+for every code change. Project review requirements and user scope overrides
+still apply. A primary-task-only request keeps execution inline and reports
+independent review as unperformed.
+
+Resolve [Model roles](models.md) and follow [Orchestration](orchestration.md).
+Each independent reviewer starts fresh and works read-only. Supply the agreed
+requirements, standards, pinned candidate, exclusions, and raw evidence without
+the implementer's or orchestrator's proposed verdict. Reviewers inspect the
+code and sources themselves before reading peer conclusions. Each applies both
+Standards and Spec under [Local review rules](reviews.md).
 
 ## Readiness criteria
 
-Set the required criteria and their applicability from the agreed task and
-project rules before dispatch. Each reviewer may challenge applicability with
-evidence. Record a reason for each criterion that is not applicable. An applicable
-criterion with missing evidence stays Unverified.
+Select applicable criteria before dispatch and record reasons for exclusions.
+Required evidence that is missing stays Unverified.
 
 | Criterion | Required evidence |
 | --- | --- |
-| Requirements | Each acceptance criterion mapped to inspected behavior or checks |
+| Requirements | Acceptance criteria mapped to inspected behavior or checks |
 | Correctness | Relevant normal, failure, and boundary paths inspected |
-| Regression protection | Existing callers and workflows traced, with meaningful regression coverage |
-| Verification | Required commands and results tied to the exact candidate and environment |
-| Security and data safety | Applicable actor permissions, sensitive data, synchronization, and state integrity checked |
-| Maintainability | Project conventions followed and complexity proportionate to the change |
+| Regression protection | Affected callers traced; tests use independent expected results |
+| Verification | Required commands and results tied to the candidate and environment |
+| Security and data safety | Applicable permissions, synchronization, and state integrity checked |
+| Maintainability | Existing patterns used and complexity proportionate to the need |
 
-Add criteria for affected risks. UI work covers responsive layout, accessibility,
-interaction states, and actual screenshots. APIs cover contracts, authorization,
-validation, and errors. Migrations cover integrity, compatibility, recovery, and
-reruns. Scripts cover command permissions, partial failures, exit status, and
-repeatability. Select criteria from the affected behavior.
+Add criteria for affected risks. UI work covers responsive layout, keyboard and
+interaction states, accessibility, and actual screenshots. APIs cover contracts,
+authorization, validation, and errors. Migrations cover integrity, compatibility,
+recovery, and reruns. Scripts cover permissions, partial failures, exit status,
+and repeatability. Assess the affected behavior, not a whole-app checklist.
 
-Each reviewer marks every applicable criterion Pass, Needs work, or Unverified,
-with evidence and a short reason. Distinguish an observed failure from missing
-evidence. Required failures and acceptance gaps remain Needs work. Optional
-improvements in any work type may accompany Ready when all required criteria pass.
-
-## Findings and verdict
-
-Classify findings by consequence and retain their Standards or Spec axis.
+Reviewers mark required criteria Pass, Needs work, or Unverified with evidence.
+The orchestrator validates every actionable finding against requirements, code,
+or reproduction. Classify findings by consequence, retaining Standards/Spec:
 
 | Severity | Meaning |
 | --- | --- |
@@ -68,74 +61,55 @@ Classify findings by consequence and retain their Standards or Spec axis.
 | Moderate | A concrete defect or acceptance gap requires correction |
 | Optional | A deferrable improvement or polish suggestion |
 
-The coordinator validates findings against requirements, code, or reproductions.
-Record rejected findings with the supporting evidence. Resolve disagreements
-through evidence and retain the reviewers' actual positions. Record a material
-disagreement when reviewers make incompatible evidence-backed claims. Numeric
-scores alone establish neither a criterion assessment nor a factual objection.
-A remaining material objection prevents Ready. Apply one verdict to the final candidate.
+Keep original reports and record accepted, rejected, duplicate, and unresolved
+findings with evidence. A reviewer cannot expand approved scope by treating an
+unselected recommendation as a requirement. Resolve factual disagreements from
+sources or probes; ask the user only for a material business decision.
 
-- **Ready** requires the selected distinct models, all three completed independent
-  reviews, every applicable required criterion marked Pass by every reviewer,
-  required checks passing on that candidate, and zero unresolved Critical, Major,
-  or Moderate findings or material disagreements.
-- **Changes required** applies when the assessment is complete and a confirmed
-  defect or observed required-criterion failure needs correction.
-- **Blocked** applies whenever required evidence or assessment is missing,
-  stale, or unavailable, even when it can be produced in the current task.
-  It also applies when a required reviewer or material decision is unavailable or an
-  applicability or factual disagreement remains unresolved. Report any confirmed
-  defects alongside the blocker.
+## Verdict
 
-Blocked takes precedence when missing assessment prevents a complete verdict,
-including when confirmed defects also need correction.
-Continue authorized work to fill recoverable gaps before handback, within the
-cycle limit. Report remaining gaps as Blocked.
+- **Ready** requires the selected review coverage to be complete, all applicable
+  required criteria to pass, required checks on the candidate, and no unresolved
+  Critical, Major, Moderate, or material evidence-backed objection.
+- **Changes required** means the assessment is complete and a confirmed defect
+  or required behavior failure needs correction.
+- **Blocked** means required evidence, assessment, capability, or a material
+  decision is missing, stale, unavailable, or unresolved. This takes precedence
+  when the missing assessment prevents a complete verdict; list known defects too.
 
-Use criterion counts and findings by severity in the report. Keep each
-reviewer's evidence visible in the detailed records.
+For multiple reviewers, preserve each assessment and reconcile objections with
+evidence. A majority vote or a numeric score cannot dismiss a confirmed defect.
+Ready describes the stated coverage: inline, one independent reviewer, or the
+requested council. It does not claim formal approval, deployment, or acceptance.
 
 ## Fix and re-check
 
-Fix confirmed in-scope defects only when implementation is authorized. The
-OpenAI coordinator handles small fixes and assigns larger fixes to the OpenAI
-implementer. Standalone review ends with findings and a verdict.
+For authorized implementation, validate and fix in-scope defects, add meaningful
+regressions, and run affected checks. Standalone review ends with findings.
 
-Allow an initial council review and at most two automatic re-check cycles for
-the task. Every reassessment after the initial reports counts, including fixes,
-relevant external candidate drift, new evidence, and applicability changes.
-Before dispatch, record the reason and increment once for the round covering
-all seats. Combine related updates into one round. Keep the count across turns
-and handoffs. Stop earlier for repeated unresolved findings or capability failures.
-At the limit, report Changes required or Blocked with remaining work.
+A changed candidate invalidates clearance of its affected behavior. Pin the
+new surface. For a narrow fix, obtain a fresh assessment of the fix, affected
+callers, and named counterexamples. Preserve valid evidence for unchanged areas.
+Repeat full review when scope, architecture, interfaces, shared state, or risk
+changes materially, or project/user rules require it. New evidence on unchanged
+code needs reassessment of the affected criteria, not an automatic full council.
+Use the runtime's fresh-task rule for delegated rechecks.
 
-After a candidate change, rerun affected checks and obtain fresh reviews of the
-full final surface from all three seats. With unchanged code and new evidence
-or applicability, preserve valid assessments and obtain fresh assessments of the
-affected criteria from all three seats. Each seat must record its own updated
-assessment before Ready. Coordinator validation prepares that evidence for review.
-Apply the runtime's fresh-task rule to each delegated re-check. Additional cycles
-require user direction. Apply [Contract and permissions](contract.md#permissions)
-and [Delivery](delivery.md) to subsequent actions.
+After two unsuccessful fix/recheck cycles, stop dispatch and reassess scope,
+assumptions, design, and the test oracle. Simplify or split within authorized
+scope and record what changed before further review. If the same obstacle
+remains without a supported new approach, report Changes required or Blocked
+and the next decision. Keep cumulative cycles across turns and handoffs; do not
+restart the count or launch repeated councils with the same unresolved premise.
 
 ## Report
 
-Give the user a short report with the following information.
+Lead with delivered behavior, verdict, and actual coverage. Include acceptance
+evidence, required checks, confirmed findings and disposition, gaps, reviewed
+candidate, and the next authorized action. Link local detailed records.
 
-- Verdict, delivered behavior, and acceptance-check results.
-- Completed reviewer count and unanimously passed required-criterion count.
-- Confirmed findings by severity, their disposition, and unresolved decisions.
-- Required verification results, known gaps, and applicable visual evidence.
-- Reviewed base/head or WIP manifest and the next authorized action.
-- Links to the detailed council records.
-
-Calculate counts from recorded criterion assessments. Identify unknown counts
-explicitly and report only totals that the records establish.
-
-Keep a local matrix with one row per criterion and one column per reviewer.
-Each cell records the assessment and evidence. Record the user-selected role
-assignments. Save each review separately with
-provider, model, settings, candidate identity, scope, findings, actual checks,
-and disposition. Use the project's local handoff convention for these records.
-Record unavailable seats and scope overrides explicitly. The user report must
-contain enough evidence to assess readiness without opening the code diff.
+Record provider/model/options, scope, candidate, actual checks, and assessments
+for each independent reviewer. For multiple reviewers, retain a criterion matrix.
+Use counts only when the records establish them; identify unknown totals. A
+single reviewer or inline review does not need a three-seat matrix. Preserve the
+distinction between local review, hosted review, and formal approval.

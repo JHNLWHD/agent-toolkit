@@ -8,7 +8,7 @@ checks, and independent review.
 
 | Skill | Purpose |
 | --- | --- |
-| [start-work](skills/start-work/SKILL.md) | Coordinate scoped engineering work with conditional planning challenges, implementation, review councils, and verified delivery. |
+| [start-work](skills/start-work/SKILL.md) | Orchestrate scoped work with saved model roles, independent tests, risk-based review, and verified delivery. |
 
 ## Install and use
 
@@ -38,7 +38,7 @@ criteria, dependencies, and unresolved decisions.
 
 ```text
 $start-work Implement this ticket using the existing checkout. Give me the
-council readiness report and verification evidence.
+readiness report, actual review coverage, and verification evidence.
 ```
 
 ```text
@@ -51,24 +51,62 @@ the user's explicit authority. Primary-task-only instructions take precedence.
 
 ## Workflow
 
-1. Establish the outcome, scope, evidence, permissions, and completion criteria.
-2. Select planning depth. Routine work uses the OpenAI plan owner. Consequential
-   or uncertain work adds independent technical and scope challengers after
-   the user selects their models from the available choices.
-3. Implement authorized changes and verify the actual candidate.
-4. Show the available council models and obtain the user's role assignments.
-   Obtain independent code reviews from three distinct selected models.
-5. Resolve confirmed findings and return the readiness report at the authorized
-   delivery endpoint.
+1. The main chat defines the smallest scope, acceptance criteria, and technical
+   decisions. It resolves saved role assignments and inspects critical paths.
+2. A selected implementer handles substantial execution. Small or tightly
+   coupled work can stay in the main chat. Risky plans get an independent challenge.
+3. Run focused deterministic checks with expected results from approved rules,
+   worked examples, primary sources, or external contracts.
+4. Use inline review for isolated low-impact work and one fresh independent
+   reviewer for consequential changes. Add reviewers for a named risk,
+   unresolved disagreement, or an explicit council request.
+5. The main chat verifies the diff and evidence, resolves findings, and delivers
+   at the authorized endpoint. Reassess the design after repeated failed cycles.
 
 Planning reports use **Ready to implement**, **Needs decision**, or **Blocked**.
-Code-review reports use **Ready**, **Changes required**, or **Blocked**. Readiness
-depends on applicable criteria, evidence, and finding severity. Review records
-identify the actual models, candidate, checks, objections, and their resolution.
+Review reports use **Ready**, **Changes required**, or **Blocked**, with actual
+coverage: inline, one independent reviewer, or a requested council. Required
+checks and material findings control readiness. Passing tests does not establish
+formal approval, deployment, or user acceptance.
 
-The user report summarizes delivered behavior, review coverage, verification,
-remaining decisions, and the next authorized action. Detailed records follow
-the target project's local handoff convention.
+## Configure providers and models
+
+The orchestrator uses the selected main chat. Implementer, reviewer, and support
+roles can use any route the runtime supports, including the same provider/model
+in separate fresh contexts. Provider diversity is optional.
+
+Role settings use this precedence, highest first:
+
+1. Explicit task instructions and follow-ups.
+2. Target repository `.agent-toolkit.yaml`.
+3. Global `$XDG_CONFIG_HOME/agent-toolkit/roles.yaml`, or
+   `~/.config/agent-toolkit/roles.yaml` when the variable is unset or empty.
+4. Built-in defaults: inherit the current main chat's provider and model.
+
+For example, a project file can select inherited implementation and review:
+
+```yaml
+roles:
+  implementer:
+    provider: inherit
+    model: inherit
+  reviewer:
+    provider: inherit
+    model: inherit
+```
+
+To use your Claude setup or a mixed-provider setup, set each role's provider,
+model, and optional `options` map to IDs/settings from the runtime catalog.
+Each role override replaces the complete lower-priority assignment. See
+[Model roles](skills/start-work/references/models.md#saved-role-assignments) for
+validation and inheritance rules. Defaults require no file and configured
+choices persist without a new selection round on every task.
+
+The agent reads these files as instructions; the toolkit adds no executable
+launcher or config-loading service. Installation alone does not create personal
+settings, change the main chat's model, or grant a provider subscription. The
+agent validates available routes and tools through the runtime before dispatch. An unavailable
+selection is reported; it is not silently replaced by another provider.
 
 ## Modules
 
@@ -79,9 +117,9 @@ modules needed for the requested task.
 | --- | --- |
 | Scope and authority | [Contract and permissions](skills/start-work/references/contract.md) |
 | Planning depth and outcomes | [Planning](skills/start-work/references/planning.md) |
-| Technical and scope challenges | [Planning council](skills/start-work/references/planning-council.md) |
+| Technical and scope challenges | [Planning challenge](skills/start-work/references/planning-council.md) |
 | Code changes and verification | [Implementation](skills/start-work/references/implementation.md) |
-| Code-review readiness and reports | [Review council](skills/start-work/references/council.md) |
+| Risk-based review and reports | [Review policy](skills/start-work/references/council.md) |
 | Review method and evidence | [Local review rules](skills/start-work/references/reviews.md) |
 | Git, PR, and release endpoints | [Delivery](skills/start-work/references/delivery.md) |
 | Ticket plans and amendments | [Ticket records](skills/start-work/references/tickets.md) |
@@ -91,16 +129,15 @@ modules needed for the requested task.
 
 ## Runtime and method integrations
 
-Keep OpenAI primary. For each task's council, show the runtime's available
-models and let the user select the challengers or reviewers before launch.
-Council models must differ from each other and from the primary model. All may
-be OpenAI models. Reuse the selections for that task's re-checks. Report missing
-choices or unavailable models before dependent council work. Bounded support
-tasks retain the experimental preferences in the model-role module.
+The workflow is provider-neutral. Role assignments select models; the runtime
+adapter handles launch, communication, availability, and settings. T3 Code uses
+the included adapter. Other runtimes use their supported native delegation and
+capability rules. Cross-provider delegation requires a runtime that supports it.
 
-Council execution requires a runtime with fresh-context delegation and access
-to the selected models. T3 Code uses the included runtime adapter. Native
-delegation follows the current agent's supported tools and capability rules.
+Fresh independent reviewers assess the candidate against requirements and
+standards. They may use the same provider/model as the implementer; the main
+chat retains technical sign-off. Use a full council only when its added coverage
+is justified or requested.
 
 The workflow integrates with `mattpocock-skills:tdd`,
 `mattpocock-skills:code-review`, and `ponytail:ponytail` through the installed
@@ -112,8 +149,9 @@ remaining evidence gaps.
 
 Package validation covers skill metadata, relative links and anchors, and
 relocation to another installation path. Forward-tests have exercised synthetic
-review decisions and a planning-only fixture with an unresolved business choice.
-Live end-to-end planning and review councils remain to be exercised.
+review decisions and planning fixtures. Record the actual cases and evaluator
+identity for each update. Structural checks and simulated routes do not prove
+live provider dispatch or end-to-end delivery.
 
 Before changing a module, inspect its callers and run the affected behavior
 checks. Keep model preferences and runtime mechanics in their respective

@@ -15,7 +15,7 @@ For stateful or risky changes, read the relevant sections of
 [PBT, MBT, and test oracles](reviews.md#pbt-mbt-and-test-oracles) before setting
 the implementation and verification boundaries.
 
-The OpenAI plan owner drafts the smallest approach that satisfies the contract.
+The orchestrator drafts the smallest approach that satisfies the contract.
 Include the changed behavior, acceptance criteria, exclusions, dependencies,
 file ownership, verification boundaries, and material decisions. Compare real
 alternatives when a choice affects cost, behavior, or recovery. Scale the plan
@@ -23,8 +23,8 @@ to the task and use existing project patterns.
 
 ## Select planning depth
 
-Use the [Planning council](planning-council.md) when the user requests it, or
-when a material choice or unresolved assumption affects one of these areas.
+Use an [independent planning challenge](planning-council.md) when the user requests
+it, or when a material choice or unresolved assumption affects one of these areas.
 
 - Architecture or domain-model boundaries.
 - Data integrity, authorization, concurrency, or recovery.
@@ -33,7 +33,7 @@ when a material choice or unresolved assumption affects one of these areas.
 - Repeated implementation failures that suggest the plan needs revision.
 
 A routine change with a clear requirement, established pattern, and known checks
-can proceed with the OpenAI plan owner. A high-impact change merits challenge
+can proceed with the orchestrator. A high-impact change merits challenge
 even when the proposed approach looks straightforward. Record the reason for
 the chosen planning depth in the plan or handoff. Explicit primary-task-only
 and reduced-reviewer instructions take precedence.
@@ -42,7 +42,7 @@ and reduced-reviewer instructions take precedence.
 
 Planning is ready when the approach, scope, acceptance criteria, ownership,
 dependencies, verification, and applicable recovery path are clear, with material
-assumptions verified and consequential objections resolved. If a council ran,
+assumptions verified and consequential objections resolved. If a challenge ran,
 include its report and use its outcome. Otherwise give the same outcome with
 single-owner coverage.
 
