@@ -113,11 +113,14 @@ the user's explicit authority. Primary-task-only instructions take precedence.
 
 1. The main chat defines the smallest scope, acceptance criteria, and technical
    decisions. It resolves saved role assignments and inspects critical paths.
-2. A selected implementer handles substantial execution. Small or tightly
-   coupled work can stay in the main chat. Risky plans get an independent challenge.
+2. The main chat launches the selected implementer before execution, including
+   small fixes, review remediation, and authorized rebases. See the
+   [dispatch rule](skills/start-work/references/orchestration.md#required-implementer-dispatch)
+   for scope, inline exceptions, and launch evidence. Risky plans get an
+   independent challenge.
 3. Run focused deterministic checks with expected results from approved rules,
    worked examples, primary sources, or external contracts.
-4. Use inline review for isolated low-impact work and one fresh independent
+4. Use inline review to assess isolated low-impact work and one fresh independent
    reviewer for consequential changes. Add reviewers for a named risk,
    unresolved disagreement, or an explicit council request.
 5. The main chat verifies the diff and evidence, resolves findings, and delivers
