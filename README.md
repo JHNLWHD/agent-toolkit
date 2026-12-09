@@ -4,13 +4,72 @@ Reusable agent skills for planning, implementation, verification, and delivery.
 The workflows produce concise readiness reports backed by source inspection,
 checks, and independent review.
 
+The repository is also an `agent-toolkit` plugin. Its shared Claude-compatible
+manifest exposes the existing skill in Claude Code and Codex.
+
 ## Skills
 
 | Skill | Purpose |
 | --- | --- |
 | [start-work](skills/start-work/SKILL.md) | Orchestrate scoped work with saved model roles, independent tests, risk-based review, and verified delivery. |
 
-## Install and use
+## Install as a plugin
+
+After the plugin packaging is published to this repository, add its marketplace
+and install the plugin using the client where you want to run it.
+
+Claude Code:
+
+```sh
+claude plugin marketplace add JHNLWHD/agent-toolkit
+claude plugin install agent-toolkit@agent-toolkit
+```
+
+Start a new Claude Code session, then invoke `/agent-toolkit:start-work` with
+your task. For example:
+
+```text
+/agent-toolkit:start-work Plan this feature only. Identify the affected behavior,
+acceptance criteria, dependencies, and unresolved decisions.
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add JHNLWHD/agent-toolkit
+codex plugin add agent-toolkit@agent-toolkit
+```
+
+Start a new Codex session and select the plugin's Start Work skill from the skill
+picker. Use the invocation name that client displays. Plugin installation and
+activation are separate from the provider/model role assignments below.
+
+The plugin bundles `start-work`; the optional method integrations listed below
+are installed separately. It contains no hooks, MCP servers, or model launcher.
+Its manifest is [plugin.json](.claude-plugin/plugin.json); its marketplace entry
+is [marketplace.json](.claude-plugin/marketplace.json). The marketplace source is
+relative to the repository root and both clients use the same `skills/` files.
+
+For local development before publication:
+
+```sh
+claude plugin validate --strict .claude-plugin/plugin.json
+claude plugin validate --strict .claude-plugin/marketplace.json
+claude --plugin-dir .
+```
+
+`--plugin-dir` loads this checkout for that session. To test the normal
+marketplace install, replace `JHNLWHD/agent-toolkit` in the commands above with
+the absolute path to this checkout. Marketplace and install commands change
+the client's settings/cache; validation alone does not install the plugin.
+
+If you already installed `start-work` as a standalone skill, keep that copy
+separate while verifying the plugin. Disable or remove the old copy when you
+choose the plugin as your active installation, so its older rules do not remain
+available alongside the plugin. Installing the plugin does not update the
+standalone copy.
+
+## Install the standalone skill
 
 Clone the repository with an account that has access.
 
@@ -26,8 +85,9 @@ Use $skill-installer to install start-work from
 https://github.com/JHNLWHD/agent-toolkit/tree/main/skills/start-work
 ```
 
-Other agents can install the complete `skills/start-work/` directory through
-their supported skill mechanism. Keep the reference files with `SKILL.md`.
+Agents without plugin support can install the complete `skills/start-work/`
+directory through their supported skill mechanism. Keep the reference files
+with `SKILL.md`.
 
 Invoke the skill with the outcome and constraints you want.
 
@@ -160,3 +220,6 @@ point and their required resources.
 
 See [Maintenance and packaging](skills/start-work/references/maintenance.md)
 and [Behavior checks](skills/start-work/eval.md) for the validation process.
+
+The plugin uses the [Claude Code manifest format](https://code.claude.com/docs/en/plugins-reference),
+which is also supported by [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins#plugin-structure).

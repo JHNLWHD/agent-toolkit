@@ -1,0 +1,14 @@
+{
+  "name": "agent-toolkit",
+  "description": "JHNLWHD's engineering workflow plugin.",
+  "owner": {
+    "name": "JHNLWHD"
+  },
+  "plugins": [
+    {
+      "name": "agent-toolkit",
+      "source": "./",
+      "description": "Engineering orchestration with configurable model roles, focused verification, and risk-based review."
+    }
+  ]
+}
