@@ -12,7 +12,7 @@ Resolve `mattpocock-skills:tdd`, `mattpocock-skills:code-review`, and
 a separate choice from its catalog name. Keep implementations with their own
 packages. If a method integration is absent, use the project's documented test
 or review method within the same scope and report the missing integration.
-Required council membership, evidence, permissions, and readiness gates still
+Required review coverage, evidence, permissions, and readiness gates still
 apply. An assessment that lacks required evidence stays Unverified.
 
 Worker execution requires the matching runtime's delegation tools and available

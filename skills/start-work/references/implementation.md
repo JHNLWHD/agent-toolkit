@@ -1,8 +1,9 @@
 # Implementation
 
 Use this module for authorized code changes after [Planning](planning.md).
-OpenAI owns implementation. Read [Orchestration](orchestration.md) before
-launching workers. Explicit primary-task-only requests use inline execution.
+The selected implementer owns execution; the orchestrator retains technical
+sign-off. Read [Orchestration](orchestration.md) before launching workers.
+Explicit primary-task-only requests use inline execution.
 For ticket work, also read [Ticket records](tickets.md).
 
 ## Implement and verify
@@ -29,10 +30,14 @@ For ticket work, also read [Ticket records](tickets.md).
    implementation method; do not reproduce it here.
    Resolve its availability through
    [Method integrations](maintenance.md#method-integrations).
+   Derive expected results from approved rules, worked examples, or a trusted
+   external contract. Test actual request/form boundaries and controlled stale
+   or concurrent operations when relevant. A stub or expectation copied from
+   the implementation cannot independently verify that implementation.
 4. Verify the returned changes and evidence against the contract. Check the
    actual diff, test results, and browser evidence when applicable. Required
    project checks must cover the candidate under review. Missing checks and
    pre-existing failures need explicit evidence; a worker's summary is not a pass.
 
-The candidate is ready for [Review council](council.md) when the scoped changes
+The candidate is ready for [Review policy](council.md) when the scoped changes
 and required checks are available for the same pinned surface.
