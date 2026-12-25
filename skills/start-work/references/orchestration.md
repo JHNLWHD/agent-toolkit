@@ -50,9 +50,13 @@ to fulfill the same assignment. It reports blockers to the orchestrator.
 
 Workers report to this orchestrator and perform their own work. One implementer,
 the selected independent challenge/review, and useful bounded support are part of
-this workflow. Additional implementation workers and parallel editing require
-user authorization. Keep a coherent change with one implementer rather than
-splitting tightly dependent edits into a relay of agents.
+this workflow. When the authorized task covers several independent repositories,
+launch one implementer per repository together, then review each as it returns.
+Repositories are independent when neither change needs the other's result and
+the workers share no files, ports, databases, or browser session. Any other
+additional implementation workers or parallel editing require user authorization.
+Keep a coherent change with one implementer rather than splitting tightly
+dependent edits into a relay of agents.
 
 If any selected required worker is unavailable, complete permitted preparation
 and report the missing capability. Preserve the selected route and actual review
