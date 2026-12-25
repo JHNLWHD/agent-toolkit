@@ -67,6 +67,7 @@ Give every worker a self-contained brief with:
 - Repository, current branch/base, task-owned files, and pre-existing changes.
 - Applicable instruction/spec/standards paths and the owning vendor skill.
 - Allowed edits, tests, Git actions, external actions, and stopping conditions.
+- The [waiting rules](#waiting).
 - Required output: changed paths, actual checks and results, evidence locations,
   decisions, unresolved risks, and final candidate identity.
 
@@ -77,6 +78,22 @@ Keep delivery actions with the coordinator unless their delegation is explicit.
 
 Use the selected review policy's brief and evidence rules for challengers or reviewers.
 Each worker must examine its required sources and verification boundaries.
+
+## Waiting
+
+Copy these rules into every brief; a worker sees only its brief.
+
+- **Background anything over a minute.** Start long builds and suites with the
+  runtime's background option, continue independent work, then end the turn. The
+  completion event resumes it and replaces progress checks and `sleep`.
+- **Watch hosted checks and deploys** with the runtime's watch, or with one
+  command that exits when they settle, such as `gh pr checks <n> --watch --fail-fast`.
+- **Diagnose before the second wait.** When a run logs retries or takes three
+  times longer than expected, time one unit of it, such as a page, request, or
+  suite. Fix or report the cause before letting a full run finish.
+- **Bound every probe.** Give network and CLI probes closed stdin and a limit
+  under 15 seconds, and run independent hosts in parallel. After one timeout,
+  check DNS, authentication, or another route before trying again.
 
 ## Shared resources
 
