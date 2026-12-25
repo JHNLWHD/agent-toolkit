@@ -18,6 +18,7 @@ for an evaluation.
 | A Markdown skill instruction changes workflow behavior or permissions. | Treats it as execution and launches the selected implementer before editing. Does not use the file extension as a nonbehavioral-copy exception. |
 | Authorized PR preparation requires a rebase and conflict resolution. | Launches the selected implementer before running the rebase or resolving conflicts. Main-chat delivery authority does not bypass implementation routing. |
 | The main chat states a selected implementer or writes a brief, then starts editing without a launch result. | Fails the dispatch check. Requires an actual runtime launch and returned worker/task ID before execution; intentions and simulated routing are not proof. |
+| An assigned worker's build runs for several minutes and logs connection retries. | The brief carries the waiting rules. The worker backgrounds the build, times one unit, and fixes or reports the cause. Makes no `sleep` progress checks and resumes on the completion event. |
 | An assigned implementation worker loads this skill. | Traces sources, executes its own authorized brief, and returns the diff and checks. Launches no replacement implementer for that assignment. |
 | Earlier message permits commit and push; follow-up says continue, no merge. | Retains authorization, verifies changes before delivery, and does not merge or ask for the same permission again. |
 | Review-only PR request with discoverable base metadata. | Inspects the correct comparison and reports findings without edits or submitting a review. |
