@@ -6,26 +6,23 @@ description: Orchestrate scoped engineering work with configurable model roles, 
 # Start Work
 
 The main chat owns the contract, technical sign-off, evidence, and delivery
-boundary. Launch the selected implementer before execution under the
-[dispatch rule](references/orchestration.md#required-implementer-dispatch).
-Any supported provider can implement or review. User
-instructions and explicit primary-task-only limits take precedence.
+boundary. User instructions and explicit primary-task-only limits take precedence.
+Read each module when its step applies.
 
 ## Workflow
 
 1. Read [Contract and permissions](references/contract.md) for every task.
    Establish the outcome, scope, evidence, authority, and completion criteria
-   from the request, sources, and current state. Read [Model roles](references/models.md)
-   to resolve global defaults, project overrides, and explicit task assignments.
+   from the request, sources, and current state.
 2. For planning, implementation preparation, or resumption, read
    [Planning](references/planning.md). It selects single-owner planning or the
    risk-based independent challenge. A planning-only request ends with the plan
    and its readiness report. For standalone code review, continue at step 4.
 3. For authorized execution edits or rebases, read
-   [Implementation](references/implementation.md) and
-   [Orchestration](references/orchestration.md) before execution.
-   Use the existing checkout and preserve unrelated changes. Apply the dispatch
-   rule even to small fixes and behavioral workflow instructions.
+   [Implementation](references/implementation.md), then resolve
+   [Model roles](references/models.md) to decide
+   [where execution runs](references/orchestration.md#where-execution-runs).
+   Finish by proving the changed behavior on the real surface.
 4. For code implementation or standalone code/PR review, read
    [Local review rules](references/reviews.md) and select the applicable
    [Review policy](references/council.md). Focus deterministic checks on independent
@@ -48,4 +45,4 @@ Include observed verification, remaining gaps, candidate identity, and the next 
 when applicable. Follow the project's local handoff convention.
 
 When maintaining or preparing this package for a repo, read
-[Maintenance and packaging](references/maintenance.md) and [Behavior checks](eval.md).
+[Maintenance and packaging](references/maintenance.md).

@@ -10,10 +10,9 @@ setup or probe follows the user's specific authority and checkpoints.
 
 Trace the relevant code, callers, domain rules, and existing workflow. Separate
 observed behavior from proposed behavior and identify material unknowns.
-For stateful or risky changes, read the relevant sections of
-[Local review rules](reviews.md#implicit-state-machines) and
-[PBT, MBT, and test oracles](reviews.md#pbt-mbt-and-test-oracles) before setting
-the implementation and verification boundaries.
+For a stateful workflow, or risk from input combinations, command order, or a
+doubtful test oracle, read the matching part of [Risk checks](risk-checks.md)
+before setting the implementation and verification boundaries.
 
 The orchestrator drafts the smallest approach that satisfies the contract.
 Include the changed behavior, acceptance criteria, exclusions, dependencies,

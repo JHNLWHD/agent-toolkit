@@ -6,8 +6,8 @@ owns agent launch and communication. Method integrations follow
 
 ## Launch
 
-Before selecting workers, resolve [Model roles](models.md), including saved
-assignments and task overrides. Verify the selected route before launch. Use
+Before executing or launching a worker, resolve [Model roles](models.md), including
+saved assignments and task overrides. Verify the selected route before launch. Use
 the review depth selected by [Planning challenge](planning-council.md),
 [Implementation](implementation.md), or [Review policy](council.md).
 Batch useful support work into bounded tasks and delegate it when it saves work
@@ -21,42 +21,44 @@ When running in T3 Code, read the [T3 runtime adapter](runtimes/t3.md) before
 selecting or launching workers. Other runtimes use their supported delegation
 tools and capability discovery.
 
-## Required implementer dispatch
+## Where execution runs
 
-Before the first execution edit, the main chat must invoke the runtime's launch
-tool for the selected implementer. Execution includes code, tests, runtime
-configuration, and behavioral workflow instructions, including small fixes and
-review remediation. Route authorized rebases and conflict resolution through
-the selected implementer before running them. Keep tightly coupled work with
-one implementer, regardless of size.
+Execution means code, tests, runtime configuration, behavioral workflow
+instructions, and authorized rebases or conflict resolution. Resolve the
+implementer role, then choose:
 
-Record the actual launch tool and returned worker/task ID with the evidence.
-A role assignment, planned dispatch, or written brief is not a launch. If the
-required tool or selected route is unavailable, complete permitted preparation
-and report the blocker. Preserve the selection; do not execute the work inline.
+- **It resolves to the main chat's own provider, model, and options** (the
+  default). The main chat executes. It already holds the contract and the traced
+  code; a copy of the same model would start from a lossy summary of both.
+- **It resolves to anything else.** Launch that implementer for work that stands
+  on its own in a brief, before its first execution edit. Record the launch tool
+  and returned worker/task ID; a role assignment or a written brief is not a
+  launch. If the route is unavailable, complete permitted preparation and report
+  the blocker without substituting another route.
+  Make the edit in the main chat when the needed files are already read, the fix
+  is settled, and the brief would take longer to write than the edit. This covers
+  most one-spot fixes and review fixes: a fresh worker would first rebuild context
+  the main chat already has. When unsure, launch.
+- **The user requires primary-task-only work.** The main chat executes.
 
-The main chat may inspect sources, run checks, write plans and evidence, validate
-results, and perform authorized delivery actions. It may edit inline only for
-literal nonbehavioral copy, whitespace, or metadata, or when the user explicitly
-requires primary-task-only execution. File type alone does not establish this
-exception: workflow and permission instructions can change agent behavior.
-Inline review is an assessment choice and grants no exception for execution edits.
+Keep tightly coupled work in one context. A separate worker earns its handoff
+when the piece needs little of this context and returns a compact result:
+independent research, a separate ticket, a black-box check, or a fresh review.
+The main chat may always edit literal nonbehavioral copy, whitespace, or metadata.
 
-This launch rule applies to the main chat. An assigned implementer executes its
-own brief and returns the diff and checks; it does not launch another implementer
-to fulfill the same assignment. It reports blockers to the orchestrator.
+An assigned implementer executes its own brief and returns the diff and checks.
+When the main chat executes, its own inspection is self-review; consequential
+work still gets the fresh reviewer in [Review policy](council.md#select-review-depth).
 
 ## Worker boundaries
 
 Workers report to this orchestrator and perform their own work. One implementer,
 the selected independent challenge/review, and useful bounded support are part of
 this workflow. Additional implementation workers and parallel editing require
-user authorization. Keep a coherent change with one implementer rather than
-splitting tightly dependent edits into a relay of agents.
+user authorization.
 
-If any selected required worker is unavailable, complete permitted preparation
-and report the missing capability. Preserve the selected route and actual review
-coverage. Execution follows the dispatch rule above.
+If a selected required worker is unavailable, complete permitted preparation,
+report the missing capability, and state the actual review coverage.
 
 ## Brief
 
@@ -94,10 +96,9 @@ evidence when relevant. Reproduce material findings or inspect the supporting
 path before accepting or rejecting them. Never equate tests with exhaustive
 coverage, formal approval, deployment, or acceptance.
 
-For authorized in-scope findings, launch a fresh selected implementer under the
-[dispatch rule](#required-implementer-dispatch), with the confirmed findings and
-current candidate. Verify affected checks, then follow
-the [recheck policy](council.md#fix-and-re-check).
+Fix authorized in-scope findings [where execution runs](#where-execution-runs). A
+launched implementer starts fresh with the confirmed findings and current
+candidate. Verify affected checks, then follow the [recheck policy](council.md#fix-and-re-check).
 Follow the selected runtime's rules for fresh reviewer tasks.
 Keep the prior reports in the local handoff. Report out-of-scope findings and
 retain the authorized fix boundary.
