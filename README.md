@@ -113,13 +113,13 @@ the user's explicit authority. Primary-task-only instructions take precedence.
 
 1. The main chat defines the smallest scope, acceptance criteria, and technical
    decisions. It resolves saved role assignments and inspects critical paths.
-2. The main chat launches the selected implementer before execution, including
-   small fixes, review remediation, and authorized rebases. See the
-   [dispatch rule](skills/start-work/references/orchestration.md#required-implementer-dispatch)
-   for scope, inline exceptions, and launch evidence. Risky plans get an
-   independent challenge.
-3. Run focused deterministic checks with expected results from approved rules,
-   worked examples, primary sources, or external contracts.
+2. The main chat implements when the implementer role inherits its model. When you
+   assign a different model, that implementer takes the work that stands on its own
+   and small settled fixes stay in the main chat. See [where execution runs](skills/start-work/references/orchestration.md#where-execution-runs).
+   Risky plans get an independent challenge.
+3. Prove the change on the real surface and run focused deterministic checks, with
+   expected results from approved rules, worked examples, primary sources, or
+   external contracts.
 4. Use inline review to assess isolated low-impact work and one fresh independent
    reviewer for consequential changes. Add reviewers for a named risk,
    unresolved disagreement, or an explicit council request.
@@ -183,6 +183,7 @@ modules needed for the requested task.
 | Technical and scope challenges | [Planning challenge](skills/start-work/references/planning-council.md) |
 | Code changes and verification | [Implementation](skills/start-work/references/implementation.md) |
 | Risk-based review and reports | [Review policy](skills/start-work/references/council.md) |
+| State, generated-input, and oracle checks | [Risk checks](skills/start-work/references/risk-checks.md) |
 | Review method and evidence | [Local review rules](skills/start-work/references/reviews.md) |
 | Git, PR, and release endpoints | [Delivery](skills/start-work/references/delivery.md) |
 | Ticket plans and amendments | [Ticket records](skills/start-work/references/tickets.md) |
@@ -221,8 +222,16 @@ checks. Keep model preferences and runtime mechanics in their respective
 modules. New skills belong under `skills/<skill-name>/` with a `SKILL.md` entry
 point and their required resources.
 
-See [Maintenance and packaging](skills/start-work/references/maintenance.md)
-and [Behavior checks](skills/start-work/eval.md) for the validation process.
+Run the behavior suite from the repository root. It uses your Claude quota, and
+the fixtures are throwaway projects.
+
+```sh
+claude plugin eval . --scaffold --allow-tools Bash Write Edit --ablation none --no-publish
+```
+
+Each case is a directory under [evals](evals) with a prompt, a fixture, and graders.
+See [Maintenance and packaging](skills/start-work/references/maintenance.md) for the
+rest of the validation process.
 
 The plugin uses the [Claude Code manifest format](https://code.claude.com/docs/en/plugins-reference),
 which is also supported by [Codex plugin packaging](https://developers.openai.com/plugins/build/plugins#plugin-structure).

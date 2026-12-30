@@ -8,9 +8,7 @@ suite alone does not establish that the requested behavior is correct.
 
 Use proportionate inline review for isolated low-impact changes with clear
 requirements and sufficient checks, including copy, formatting, and mechanical
-edits. Record the reason and actual coverage. Inline review does not change
-[implementation routing](orchestration.md#required-implementer-dispatch).
-Use one fresh independent reviewer
+edits. Record the reason and actual coverage. Use one fresh independent reviewer
 for consequential changes or material uncertainty, including:
 
 - Authorization, sensitive data, server writes, or external side effects.
@@ -53,6 +51,9 @@ recovery, and reruns. Scripts cover permissions, partial failures, exit status,
 and repeatability. Assess the affected behavior, not a whole-app checklist.
 
 Reviewers mark required criteria Pass, Needs work, or Unverified with evidence.
+A finding about behavior needs a file and line, and a failing run (test, repro, or
+command output) where one is cheap; otherwise label it unproven. Report at most
+five Optional findings. No findings is a valid result.
 The orchestrator validates every actionable finding against requirements, code,
 or reproduction. Classify findings by consequence, retaining Standards/Spec:
 
@@ -86,9 +87,11 @@ requested council. It does not claim formal approval, deployment, or acceptance.
 
 ## Fix and re-check
 
-For authorized implementation, validate in-scope defects and use
-[implementer dispatch](orchestration.md#required-implementer-dispatch) for fixes
-and meaningful regressions. Run affected checks. Standalone review ends with findings.
+For authorized implementation, fix validated in-scope defects with the smallest
+change, preferring deletion or narrowing over new helpers, options, or caches.
+Add a regression test when you can name the realistic regression that existing
+checks miss. Run affected checks. If review fixes meaningfully grow the change,
+stop and check with the user. Standalone review ends with findings.
 
 A changed candidate invalidates clearance of its affected behavior. Pin the
 new surface. For a narrow fix, obtain a fresh assessment of the fix, affected
