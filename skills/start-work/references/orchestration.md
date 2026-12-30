@@ -69,6 +69,7 @@ Give every worker a self-contained brief with:
 - Repository, current branch/base, task-owned files, and pre-existing changes.
 - Applicable instruction/spec/standards paths and the owning vendor skill.
 - Allowed edits, tests, Git actions, external actions, and stopping conditions.
+- The [waiting rules](#waiting) when the work includes builds, suites, or network calls.
 - Required output: changed paths, actual checks and results, evidence locations,
   decisions, unresolved risks, and final candidate identity.
 
@@ -79,6 +80,22 @@ Keep delivery actions with the coordinator unless their delegation is explicit.
 
 Use the selected review policy's brief and evidence rules for challengers or reviewers.
 Each worker must examine its required sources and verification boundaries.
+
+## Waiting
+
+Copy these rules into any brief that runs builds, suites, or network calls; a
+worker sees only its brief.
+
+- **Wait on the command, not on `sleep`.** The main chat or a background worker
+  starts anything over a minute in the background and resumes on its completion
+  event. A foreground worker runs it in the foreground with a long enough timeout,
+  because ending its turn stops the commands it left in the background.
+- **Diagnose before the second wait.** When a run logs retries or takes three
+  times longer than expected, time one unit of it, such as a page, request, or
+  suite. Fix or report the cause before letting another full run finish.
+- **Bound every probe.** Give network and CLI probes closed stdin and a limit
+  under 15 seconds. After one timeout, check DNS, authentication, or another route
+  before trying again.
 
 ## Shared resources
 
